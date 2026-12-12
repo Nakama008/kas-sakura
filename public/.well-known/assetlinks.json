@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.kas_sakura_mjhh.twa",
+        "sha256_cert_fingerprints": ["82:D2:1A:6A:2A:29:AF:C6:FF:BA:F2:2F:C1:BF:20:15:79:FC:29:70:69:8A:C5:99:63:53:8F:FD:0E:59:78:7E"]
+      }
+    }]
