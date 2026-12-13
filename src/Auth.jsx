@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { supabase } from './supabaseClient';
+import InstallButton from './InstallButton';
 import { Upload, LogIn, UserPlus } from 'lucide-react';
 
 export default function Auth() {
@@ -37,7 +38,6 @@ export default function Auth() {
     }
     if (password.length < 8) return alert('Kata sandi minimal 8 karakter.');
 
-    // VALIDASI WAJIB UPLOAD BUKTI BAYAR ADMINISTRASI
     if (!buktiFile) {
       return alert('Harap unggah foto Bukti Bayar Administrasi terlebih dahulu!');
     }
@@ -254,18 +254,9 @@ export default function Auth() {
           </form>
         )}
 
-        <div className="mt-5 pt-4 border-t border-pink-500/15 text-center">
-          <p className="text-[11px] text-zinc-400 mb-2">
-            Sudah daftar atau butuh konfirmasi ACC Admin?
-          </p>
-          <a
-            href="https://chat.whatsapp.com/LQytxjrjmyB70mgTHKknpl"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 w-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-bold text-xs py-3 rounded-xl transition"
-          >
-            Masuk Grup WhatsApp 🌸S A K U R A🌸
-          </a>
+        {/* Tombol Unduh APK di Luar (Halaman Login/Daftar) */}
+        <div className="mt-5 pt-4 border-t border-pink-500/15">
+          <InstallButton fullWidth />
         </div>
       </div>
     </div>
