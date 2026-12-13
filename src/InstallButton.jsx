@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Download } from 'lucide-react';
 
-export default function InstallButton({ compact = false }) {
+export default function InstallButton({ compact = false, fullWidth = false }) {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
 
   useEffect(() => {
@@ -27,12 +27,16 @@ export default function InstallButton({ compact = false }) {
     <button
       onClick={handleInstall}
       type="button"
-      className={`flex items-center gap-1.5 font-black bg-[#ff5fa2] hover:bg-[#ff79b0] text-black rounded-xl transition cursor-pointer shadow-[0_0_15px_rgba(255,95,162,0.45)] ${
-        compact ? 'text-xs px-3 py-2' : 'text-xs px-4 py-2.5'
+      className={`flex items-center justify-center gap-2 font-black bg-[#ff5fa2] hover:bg-[#ff79b0] text-black transition cursor-pointer shadow-[0_0_15px_rgba(255,95,162,0.45)] ${
+        fullWidth
+          ? 'w-full text-xs py-2.5 px-3 rounded-2xl'
+          : compact
+          ? 'text-xs px-3 py-2 rounded-xl'
+          : 'text-xs px-4 py-2.5 rounded-xl'
       }`}
     >
-      <Download className="w-3.5 h-3.5" />
-      <span>{compact ? 'APK' : 'Pasang Aplikasi'}</span>
+      <Download className="w-4 h-4 shrink-0" />
+      <span>{compact ? 'APK' : 'Unduh APK'}</span>
     </button>
   );
 }

@@ -518,7 +518,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0c080b] text-white pb-24">
-      {/* Header Atas 🌸S A K U R A🌸 */}
+      {/* Header Atas 🌸S A K U R A🌸 (Hanya Reset & Keluar) */}
       <header className="sticky top-0 z-30 bg-[#140d12]/90 backdrop-blur-md border-b border-pink-500/20 px-4 py-3.5">
         <div className="max-w-3xl mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
@@ -546,8 +546,6 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <InstallButton compact />
-
             <button
               onClick={handleManualRefresh}
               disabled={refreshing}
@@ -560,6 +558,7 @@ export default function App() {
 
             <button
               onClick={() => supabase.auth.signOut()}
+              title="Keluar"
               className="flex items-center gap-1.5 text-xs bg-white/5 hover:bg-red-500/20 text-zinc-300 hover:text-red-300 px-3 py-2 rounded-xl border border-white/10 transition cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
@@ -570,7 +569,24 @@ export default function App() {
       </header>
 
       {/* Konten Utama */}
-      <main className="max-w-3xl mx-auto px-4 pt-6 space-y-6">
+      <main className="max-w-3xl mx-auto px-4 pt-4 space-y-5">
+        {/* AREA KOTAK HIJAU: TOMBOL GRUP WA & UNDUH APK */}
+        <div className="grid grid-cols-2 gap-2.5">
+          <a
+            href="https://chat.whatsapp.com/LQytxjrjmyB70mgTHKknpl"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-center gap-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-black text-xs py-2.5 px-3 rounded-2xl transition shadow-[0_0_15px_rgba(16,185,129,0.15)]"
+          >
+            <Phone className="w-4 h-4 shrink-0" />
+            <span>Grup WA SAKURA</span>
+          </a>
+
+          <div className="flex">
+            <InstallButton fullWidth />
+          </div>
+        </div>
+
         {/* MENU BERANDA */}
         {activeMenu === 'beranda' && (
           <>
