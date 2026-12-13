@@ -37,6 +37,11 @@ export default function Auth() {
     }
     if (password.length < 8) return alert('Kata sandi minimal 8 karakter.');
 
+    // VALIDASI WAJIB UPLOAD BUKTI BAYAR ADMINISTRASI
+    if (!buktiFile) {
+      return alert('Harap unggah foto Bukti Bayar Administrasi terlebih dahulu!');
+    }
+
     setLoading(true);
     try {
       const { data: exist } = await supabase
@@ -46,17 +51,15 @@ export default function Auth() {
         .maybeSingle();
       if (exist) throw new Error('Username sudah terdaftar, pilih username lain.');
 
-      let buktiUrl = '';
-      if (buktiFile) {
-        const ext = buktiFile.name.split('.').pop();
-        const fileName = `reg_${cleanUname}_${Date.now()}.${ext}`;
-        const { error: upErr } = await supabase.storage
-          .from('bukti-kas')
-          .upload(fileName, buktiFile);
-        if (upErr) throw upErr;
-        const { data: urlData } = supabase.storage.from('bukti-kas').getPublicUrl(fileName);
-        buktiUrl = urlData.publicUrl;
-      }
+      const ext = buktiFile.name.split('.').pop();
+      const fileName = `reg_${cleanUname}_${Date.now()}.${ext}`;
+      const { error: upErr } = await supabase.storage
+        .from('bukti-kas')
+        .upload(fileName, buktiFile);
+      if (upErr) throw upErr;
+
+      const { data: urlData } = supabase.storage.from('bukti-kas').getPublicUrl(fileName);
+      const buktiUrl = urlData.publicUrl;
 
       const { data: authData, error: signUpErr } = await supabase.auth.signUp({
         email: `${cleanUname}@sakura.fam`,
@@ -82,6 +85,7 @@ export default function Auth() {
       alert('Pendaftaran berhasil! Silakan tunggu persetujuan (ACC) dari Admin 🌸S A K U R A🌸.');
       setIsRegister(false);
       setPassword('');
+      setBuktiFile(null);
     } catch (err) {
       alert('Gagal daftar: ' + err.message);
     } finally {
@@ -209,11 +213,19 @@ export default function Auth() {
             </div>
             <div>
               <label className="block text-xs font-bold text-zinc-300 mb-1">
-                Bukti Screenshot Gabung Fam (Opsional)
+                Bukti Bayar Administrasi <span className="text-red-400">* (Wajib)</span>
               </label>
-              <label className="flex items-center justify-center gap-2 border border-dashed border-pink-500/30 hover:border-[#ff5fa2] rounded-xl p-3 cursor-pointer bg-[#1d131a]/60 text-xs text-zinc-300">
-                <Upload className="w-4 h-4 text-[#ff5fa2]" />
-                <span>{buktiFile ? buktiFile.name : 'Pilih gambar bukti'}</span>
+              <label
+                className={`flex items-center justify-center gap-2 border border-dashed rounded-xl p-3 cursor-pointer bg-[#1d131a]/60 text-xs transition ${
+                  buktiFile
+                    ? 'border-emerald-500/60 text-emerald-300'
+                    : 'border-pink-500/40 hover:border-[#ff5fa2] text-zinc-300'
+                }`}
+              >
+                <Upload className="w-4 h-4 text-[#ff5fa2] shrink-0" />
+                <span className="truncate">
+                  {buktiFile ? buktiFile.name : 'Pilih foto bukti bayar administrasi'}
+                </span>
                 <input
                   type="file"
                   accept="image/*"
@@ -241,6 +253,20 @@ export default function Auth() {
             </button>
           </form>
         )}
+
+        <div className="mt-5 pt-4 border-t border-pink-500/15 text-center">
+          <p className="text-[11px] text-zinc-400 mb-2">
+            Sudah daftar atau butuh konfirmasi ACC Admin?
+          </p>
+          <a
+            href="https://chat.whatsapp.com/LQytxjrjmyB70mgTHKknpl"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 w-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-bold text-xs py-3 rounded-xl transition"
+          >
+            Masuk Grup WhatsApp 🌸S A K U R A🌸
+          </a>
+        </div>
       </div>
     </div>
   );
